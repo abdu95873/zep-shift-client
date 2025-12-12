@@ -2,7 +2,6 @@ import React from "react";
 
 const ServiceCard = ({ service }) => {
   const { icon: Icon, title, description } = service;
-  console.log(service);
   return (
     <div className="card bg-base-100 shadow-md p-6 hover:shadow-xl hover:bg-lime-300 transition-all duration-300 text-center items-center">
       <div className="text-4xl mb-4 text-primary">{Icon}</div>

@@ -7,16 +7,14 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 import AuthProvider from './contexts/AuthContext/AuthProvider';
 
-
 AOS.init();
-
-
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <div className='font-urbanist max-w-7xl mx-auto bg-gray-50 p-6'>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>    </div>
-  </StrictMode>,
-)
+    <AuthProvider>
+      <RouterProvider
+        router={router}
+      />
+    </AuthProvider>
+  </StrictMode>
+);

@@ -8,9 +8,11 @@ import WorkProcessSection from '../WorkProcess/WorkProcessSection';
 import TestimonialSection from '../TestimonialSection/TestimonialSection';
 import FAQSection from '../FAQSection/FAQSection';
 
+
 const Home = () => {
     return (
         <div>
+
             <Banner></Banner>
             <WorkProcessSection></WorkProcessSection>
             <Services></Services>

@@ -1,35 +1,88 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import { useLoaderData } from "react-router";
+
+// Fix default Marker icons
+import L from "leaflet";
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+    iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+    iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+    shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+});
 
 const MapSection = () => {
-    const [query, setQuery] = useState(""); // User input
-    const [mapSrc, setMapSrc] = useState(
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4647362.801470294!2d87.70363300000001!3d23.685002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30adb92c8df8dfdd%3A0xaadc99375d27be27!2sBangladesh!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
-    );
+    const serviceCenters = useLoaderData();
+    const mapRef = useRef(null);
+
+    const [query, setQuery] = useState("");
+
+    const defaultCenter = [23.685, 90.356];
+    const defaultZoom = 7;
+
+    // Prevent errors if data is not loaded yet
+    if (!Array.isArray(serviceCenters)) return <p>Loading...</p>;
 
     const handleSearch = () => {
         if (!query) return;
-        const encodedQuery = encodeURIComponent(query);
-        const newSrc = `https://www.google.com/maps/embed/v1/search?key=YOUR_API_KEY&q=${encodedQuery}`;
-        setMapSrc(newSrc);
+
+        const lower = query.toLowerCase();
+        const district = serviceCenters.find((c) =>
+            c.district.toLowerCase().includes(lower)
+        );
+
+        if (district) {
+            const coord = [district.latitude, district.longitude];
+            mapRef.current.flyTo(coord, 13);
+        } else {
+            alert("District not found!");
+        }
+    };
+
+    const handleKeyPress = (e) => {
+        if (e.key === "Enter") {
+            handleSearch();
+        }
+    };
+
+    const handleCancel = () => {
+        setQuery("");
+        mapRef.current.flyTo(defaultCenter, defaultZoom);
     };
 
     return (
         <section className="w-full py-16 bg-base-100">
             <div className="container mx-auto px-4 space-y-10">
+
+                {/* Heading */}
                 <h1 className="text-4xl font-bold text-center">
-                    We are available in <span className="text-lime-500">64 districts</span>
+                    We are available in 64 districts
                 </h1>
 
-                {/* Search Bar */}
+                {/* Search UI */}
                 <div className="flex justify-center">
-                    <div className="flex items-center gap-2 bg-white shadow-md px-4 py-3 rounded-full w-full max-w-lg">
+                    <div className="flex items-center gap-2 bg-white shadow-md px-4 py-3 rounded-full w-full max-w-lg relative">
                         <input
                             type="text"
-                            className="outline-none w-full"
-                            placeholder="Search here"
+                            className="outline-none w-full pr-6"
+                            placeholder="Search by district name"
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
+                            onKeyDown={handleKeyPress}   // Enter support
                         />
+
+                        {/* Small X Clear Button */}
+                        {query && (
+                            <button
+                                onClick={handleCancel}
+                                className="absolute right-32 rounded-full btn btn-ghost"
+                            >
+                                x
+                            </button>
+                        )}
+
+                        {/* Search Button */}
                         <button
                             onClick={handleSearch}
                             className="btn bg-lime-300 text-black rounded-full border-none hover:bg-lime-200 px-6"
@@ -39,24 +92,36 @@ const MapSection = () => {
                     </div>
                 </div>
 
+
+
                 <hr className="border-gray-300" />
 
-                <h2 className="text-2xl font-semibold">
-                    We deliver almost all over Bangladesh
-                </h2>
-
+                {/* Map */}
                 <div className="flex justify-center">
-                    <div className="rounded-xl overflow-hidden shadow-md w-full max-w-4xl">
-                        <iframe
-                            title="Bangladesh Map"
-                            src={mapSrc}
-                            width="100%"
-                            height="400"
-                            style={{ border: 0 }}
-                            allowFullScreen
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                        ></iframe>
+                    <div className="rounded-xl overflow-hidden shadow-md w-full max-w-5xl h-[500px]">
+                        <MapContainer
+                            center={defaultCenter}
+                            zoom={defaultZoom}
+                            ref={mapRef}
+                            style={{ height: "100%", width: "100%" }}
+                        >
+                            <TileLayer
+                                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                                attribution="&copy; OpenStreetMap contributors"
+                            />
+
+                            {serviceCenters.map((center, i) => (
+                                <Marker
+                                    key={i}
+                                    position={[center.latitude, center.longitude]}
+                                >
+                                    <Popup>
+                                        <strong>{center.district}</strong> <br />
+                                        Service Area: {center.covered_area.join(", ")}
+                                    </Popup>
+                                </Marker>
+                            ))}
+                        </MapContainer>
                     </div>
                 </div>
             </div>

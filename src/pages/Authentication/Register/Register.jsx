@@ -1,6 +1,8 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import SocialLogin from "../SocialLogin/SocialLogin";
+import useAuth from "../../../hooks/useAuth";
 
 const Register = () => {
     const {
@@ -10,9 +12,20 @@ const Register = () => {
         formState: { errors },
     } = useForm();
 
+    const navigate = useNavigate(); // ✅ get navigate hook
+    const { registerUser } = useAuth();
+
     const onSubmit = (data) => {
         console.log("Register Data:", data);
         // 👉 Call your registration API here
+        registerUser(data.email, data.password)
+            .then(result => {
+                console.log(result.user)
+                navigate("/")
+            })
+            .catch(error => {
+                console.log(error)
+            })
     };
 
     const password = watch("password");
@@ -112,7 +125,7 @@ const Register = () => {
                         </button>
 
                         {/* Login Link */}
-                        <div className="flex items-center gap-2 opacity-70 justify-center">
+                        <div className="flex items-center gap-2 opacity-70 ">
                             <span>Already have an Account?</span>
                             <Link to="/login" className="link link-hover text-lime-700">
                                 Login
@@ -122,6 +135,9 @@ const Register = () => {
                         {/* Or */}
                         <div>
                             <h1 className="text-center opacity-50">Or</h1>
+                        </div>
+                        <div>
+                            <SocialLogin></SocialLogin>
                         </div>
                     </form>
                 </div>

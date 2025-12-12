@@ -1,11 +1,24 @@
 import React from 'react';
 import ProFastLogo from '../Logo/ProFastLogo';
 import { HashLink } from 'react-router-hash-link';
-import { useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { Link } from 'react-router-dom';
+import useAuth from '../../../../hooks/useAuth';
+import { useNavigate } from 'react-router-dom';
+
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate(); // ✅ get navigate hook
+
+
+  const { logOut, user } = useAuth();
+
+  const handleLogOut = () => {
+    logOut();
+    navigate("/login"); // ✅ correct navigation
+
+  }
 
   const navItems = <>
     <li>
@@ -76,9 +89,9 @@ const Navbar = () => {
             {navItems}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">
+        <Link to="/" className="btn btn-ghost text-xl">
           <ProFastLogo />
-        </a>
+        </Link>
       </div>
 
       <div className="navbar-center hidden lg:flex">
@@ -88,16 +101,33 @@ const Navbar = () => {
       </div>
 
       <div className="navbar-end gap-3">
-        <Link to="/login" className="btn rounded-xl">Sign In</Link>
-        <div className="flex items-center">
-          <Link to="/register" className="btn rounded-xl bg-lime-300 px-6 py-2 hover:bg-lime-400 transition">
-            Sign Up
+
+        {/* Show Sign In only when NOT logged in */}
+        {!user && (
+          <Link to="/login" className="btn rounded-xl">
+            Sign In
           </Link>
-          <button className="w-10 h-10 flex items-center justify-center text-3xl text-[#8EC634] rounded-full bg-black hover:bg-gray-800 transition">
-            ↗
+        )}
+
+        {/* Show Logout only when logged in */}
+        {user && (
+          <button onClick={handleLogOut} className="btn rounded-xl">
+            Logout
           </button>
-        </div>
+        )}
+        {!user && (
+          <div className="flex items-center">
+            <Link to="/register" className="btn rounded-xl bg-lime-300 px-6 py-2 hover:bg-lime-400 transition">
+              Sign Up
+            </Link>
+
+            <button className="w-10 h-10 flex items-center justify-center text-3xl text-[#8EC634] rounded-full bg-black hover:bg-gray-800 transition">
+              ↗
+            </button>
+          </div>
+        )}
       </div>
+
     </div>
   );
 };

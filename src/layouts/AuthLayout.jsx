@@ -1,13 +1,15 @@
 import React from 'react';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import ProFastLogo from '../pages/Home/Shared/Logo/ProFastLogo';
 
 const AuthLayout = () => {
     return (
         <div>
             {/* Logo */}
-            <div>
-                <ProFastLogo />
+            <div >
+                <Link to="/">
+                    <ProFastLogo />
+                </Link>
             </div>
 
             {/* Grid layout */}

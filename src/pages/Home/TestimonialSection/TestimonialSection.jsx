@@ -19,7 +19,7 @@ const testimonials = [
     text: "A posture corrector works by providing support and gentle alignment to your shoulders, back, and spine, encouraging you to maintain proper posture throughout the day.",
     avatar: "https://i.pravatar.cc/100?img=30",
   },
-   {
+  {
     name: "Rasel Ahamed 02",
     role: "CTO",
     text: "A posture corrector works by providing support and gentle alignment to your shoulders, back, and spine, encouraging you to maintain proper posture throughout the day.",
@@ -31,7 +31,7 @@ const testimonials = [
     text: "A posture corrector works by providing support and gentle alignment to your shoulders, back, and spine, encouraging you to maintain proper posture throughout the day.",
     avatar: "https://i.pravatar.cc/100?img=50",
   },
-   {
+  {
     name: "Nasir Uddin 02",
     role: "CEO",
     text: "A posture corrector works by providing support and gentle alignment to your shoulders, back, and spine, encouraging you to maintain proper posture throughout the day.",
@@ -42,7 +42,7 @@ const testimonials = [
 const TestimonialSection = () => {
   return (
     <div className="py-20 bg-[#F8FBFA]">
-      
+
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto mb-10">
         <img
@@ -122,7 +122,7 @@ const TestimonialSection = () => {
       </div>
 
       {/* Center Slide Styling */}
-      <style jsx>{`
+      <style>{`
         .mySwiper .swiper-slide {
           filter: blur(2px);
           transform: scale(0.85);
