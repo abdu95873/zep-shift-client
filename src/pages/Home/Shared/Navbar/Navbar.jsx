@@ -72,6 +72,14 @@ const Navbar = () => {
         Send Parcel
       </HashLink>
     </li>
+    <li>
+      <HashLink
+        to="/mapSection"
+        className={`px-3 py-2 rounded-xl ${location.pathname === '/mapSection' ? 'bg-lime-300' : ''}`}
+      >
+        Coverage
+      </HashLink>
+    </li>
   </>;
 
   return (

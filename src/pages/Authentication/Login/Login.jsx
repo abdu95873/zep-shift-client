@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import SocialLogin from "../SocialLogin/SocialLogin";
 import useAuth from "../../../hooks/useAuth";
+import { useLocation } from "react-router";
 
 
 const Login = () => {
@@ -14,6 +15,10 @@ const Login = () => {
 
     const navigate = useNavigate(); // ✅ get navigate hook
     const { signInUser } = useAuth();
+    const location = useLocation(); // <-- Added this
+
+    const from = location.state?.from?.pathname || '/';
+
 
     const onSubmit = (data) => {
         console.log("Login Data:", data);
@@ -21,7 +26,7 @@ const Login = () => {
         signInUser(data.email, data.password)
             .then(result => {
                 console.log(result.user)
-                navigate("/")
+                navigate(from, { replace: true });
             })
             .catch(error => {
                 console.log(error)

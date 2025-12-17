@@ -13,3 +13,13 @@
   font-weight: 400;
   font-style: normal;
 }
+
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: white;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.055) 2px, transparent 2px); /* semi-transparent black dots */
+  background-size: 30px 30px; /* distance between dots */
+  background-attachment: fixed; /* makes it fixed while scrolling */
+}

@@ -7,6 +7,8 @@ import BeMerchant from '../BeMerchant/BeMerchant';
 import WorkProcessSection from '../WorkProcess/WorkProcessSection';
 import TestimonialSection from '../TestimonialSection/TestimonialSection';
 import FAQSection from '../FAQSection/FAQSection';
+import StickyProjects from '../../exa/StickyProjects';
+import Ext from '../../exa/ext';
 
 
 const Home = () => {
@@ -14,12 +16,15 @@ const Home = () => {
         <div>
 
             <Banner></Banner>
+            <StickyProjects></StickyProjects>
             <WorkProcessSection></WorkProcessSection>
             <Services></Services>
             <ClientLogos></ClientLogos>
             <BenefitsFeatureSection>
             </BenefitsFeatureSection>
             <BeMerchant></BeMerchant>
+            <Ext></Ext>
+
             <TestimonialSection></TestimonialSection>
             <FAQSection></FAQSection>
         </div>

@@ -14,6 +14,10 @@ import TrackConsignment from "../pages/TrackConsignment/TrackConsignment";
 import SendParcelSection from "../pages/SendParcelSection/SendParcelSection";
 import MapSection from "../pages/MapSection/MapSection";
 import Error404 from "../pages/ErrorSection/Error404";
+import PrivetRoute from "../routes/PrivetRoute";
+import DashboardLayout from "../layouts/DashboardLayout";
+import MyParcels from "../pages/Dashboard/MyParcels/MyParcels";
+import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
 
 const router = createBrowserRouter([
   {
@@ -43,7 +47,10 @@ const router = createBrowserRouter([
       },
       {
         path: 'sendParcelSection',
-        Component: SendParcelSection,
+        element: <PrivetRoute>
+          <SendParcelSection></SendParcelSection>
+        </PrivetRoute>,
+        loader: () => fetch('/serviceCenters.json').then(res => res.json())
       },
       {
         path: 'mapSection',
@@ -80,6 +87,29 @@ const router = createBrowserRouter([
       },
     ]
   },
+  {
+
+    path: '/dashboard',
+    element: <PrivetRoute>
+      <DashboardLayout></DashboardLayout>
+    </PrivetRoute>,
+    errorElement: <Error404 />,
+    children: [
+      {
+        index: true,
+        Component: DashboardHome,
+
+      },
+      {
+        path: 'myParcels',
+        Component: MyParcels,
+
+      },
+
+    ]
+
+  },
+
   // Optional: catch all unmatched routes outside layouts
   {
     path: "*",
