@@ -18,6 +18,9 @@ import PrivetRoute from "../routes/PrivetRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
 import MyParcels from "../pages/Dashboard/MyParcels/MyParcels";
 import DashboardHome from "../pages/Dashboard/DashboardHome/DashboardHome";
+import Payment from "../pages/Dashboard/Payment/Payment";
+import PaymentHistory from "../pages/Dashboard/PaymentHistory/PaymentHistory";
+import AdminTracking from "../pages/Dashboard/AdminTracking/AdminTracking";
 
 const router = createBrowserRouter([
   {
@@ -50,7 +53,7 @@ const router = createBrowserRouter([
         element: <PrivetRoute>
           <SendParcelSection></SendParcelSection>
         </PrivetRoute>,
-        loader: () => fetch('/serviceCenters.json').then(res => res.json())
+
       },
       {
         path: 'mapSection',
@@ -105,6 +108,18 @@ const router = createBrowserRouter([
         Component: MyParcels,
 
       },
+      {
+        path: 'payment/:parcelId',
+        Component: Payment,
+      },
+      {
+        path: 'paymentHistory',
+        Component: PaymentHistory
+      },
+      {
+        path: 'tracking-list',
+        Component: AdminTracking,
+      }
 
     ]
 

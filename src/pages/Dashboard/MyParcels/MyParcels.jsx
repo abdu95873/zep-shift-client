@@ -3,10 +3,12 @@ import useAuth from '../../../hooks/useAuth';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
 import React from 'react';
+import { useNavigate } from 'react-router';
 
 const MyParcels = () => {
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
+    const navigate = useNavigate();
 
     const { data = [], isLoading, refetch } = useQuery({
         queryKey: ['myParcels', user.email],
@@ -30,9 +32,10 @@ const MyParcels = () => {
         });
     };
 
-    const handlePay = (parcel) => {
-        Swal.fire("Payment", `Paying for parcel: ${parcel.tracking_id}`, "info");
+    const handlePay = (id) => {
+        Swal.fire("Payment", `Paying for parcel: ${id}`, "info");
         // Here you can call your payment API
+        navigate(`/dashboard/payment/${id}`);
     };
 
     const handleDelete = async (parcel) => {
@@ -109,7 +112,7 @@ const MyParcels = () => {
                                 </button>
                                 <button
                                     className="btn btn-sm btn-success"
-                                    onClick={() => handlePay(parcel)}
+                                    onClick={() => handlePay(parcel._id)}
                                     disabled={parcel.payment_status === "paid"}
                                 >
                                     Pay

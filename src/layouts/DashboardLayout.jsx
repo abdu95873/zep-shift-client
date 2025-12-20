@@ -125,13 +125,13 @@ const DashboardLayout = () => {
                 {
                     path: "/dashboard/myParcels",
                     icon: BookOpen,
-                    label: "কোর্স তালিকা",
+                    label: "পার্সেল তালিকা",
                     color: "purple",
                 },
                 {
-                    path: "/dashboard/add-course",
+                    path: "/dashboard/paymentHistory",
                     icon: BookMarked,
-                    label: "কোর্স যোগ করুন",
+                    label: "ট্রানজেকশন হিস্ট্রি",
                     color: "indigo",
                 },
             ],
@@ -140,9 +140,9 @@ const DashboardLayout = () => {
             category: "শিক্ষার্থী ব্যবস্থাপনা",
             items: [
                 {
-                    path: "/dashboard/students-list",
+                    path: "/dashboard/tracking-list",
                     icon: GraduationCap,
-                    label: "শিক্ষার্থী তালিকা",
+                    label: "ট্রাকিং লিস্ট",
                     color: "green",
                 },
                 {
