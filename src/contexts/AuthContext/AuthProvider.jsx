@@ -11,6 +11,7 @@ const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     const registerUser = (email, password) => {
+        console.log(email, password)
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password)
     }

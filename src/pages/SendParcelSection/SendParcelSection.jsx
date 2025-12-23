@@ -1,9 +1,12 @@
-import { set, useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
+
+
+// Function to generate a unique tracking ID
 
 const generateTrackingID = () => {
     const prefix = "PCL";
@@ -12,11 +15,17 @@ const generateTrackingID = () => {
     return `${prefix}-${timestamp}-${randomString}`;
 };
 
+
+// SendParcelSection Component
+
 const SendParcelSection = () => {
+
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const { register, handleSubmit, reset, control, setValue, watch } = useForm();
     const [cost, setCost] = useState(null);
+
+
 
     // Fetch service centers
     const { data: serviceCenters = [], isLoading, isError } = useQuery({
@@ -28,6 +37,8 @@ const SendParcelSection = () => {
         staleTime: 5 * 60 * 1000,
     });
 
+
+
     // Watch parcel type and regions
     const parcelType = useWatch({ control, name: "parcelType" });
     const isDocument = parcelType === "document";
@@ -35,8 +46,11 @@ const SendParcelSection = () => {
     const senderRegion = watch("senderRegion");
     const receiverRegion = watch("receiverRegion");
 
+
+
     // Regions
     const regions = [...new Set(serviceCenters.map(c => c.region))];
+
 
     // Get districts by region
     const districtsByRegion = (region) => {
@@ -46,6 +60,8 @@ const SendParcelSection = () => {
             .map(c => c.district);
     };
 
+
+
     // Reset districts when region changes
     useEffect(() => {
         setValue("senderDistrict", "");
@@ -54,6 +70,11 @@ const SendParcelSection = () => {
     useEffect(() => {
         setValue("receiverDistrict", "");
     }, [receiverRegion, setValue]);
+
+
+
+
+    // Handle form submission
 
     const onSubmit = (data) => {
         const isDocument = data.parcelType === "document";
@@ -92,6 +113,9 @@ const SendParcelSection = () => {
             cancelButtonText: "Continue Editing"
         }).then((result) => {
             if (result.isConfirmed) {
+
+                // Prepare parcel data
+
                 const parcelData = {
                     ...data,
                     cost: calculatedCost,
@@ -101,6 +125,10 @@ const SendParcelSection = () => {
                     createdAt: new Date().toISOString(),
                     tracking_id: generateTrackingID()
                 };
+
+
+
+                // Submit parcel data to server
 
                 axiosSecure.post('/parcels', parcelData)
                     .then(res => {

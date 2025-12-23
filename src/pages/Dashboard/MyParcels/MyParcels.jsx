@@ -10,6 +10,7 @@ const MyParcels = () => {
     const axiosSecure = useAxiosSecure();
     const navigate = useNavigate();
 
+    // Fetch user's parcels
     const { data = [], isLoading, refetch } = useQuery({
         queryKey: ['myParcels', user.email],
         queryFn: async () => {
@@ -18,6 +19,8 @@ const MyParcels = () => {
         }
     });
 
+
+    // View parcel details
     const handleView = (parcel) => {
         Swal.fire({
             title: "Parcel Details",
@@ -32,12 +35,16 @@ const MyParcels = () => {
         });
     };
 
+
+    // Handle payment
     const handlePay = (id) => {
         Swal.fire("Payment", `Paying for parcel: ${id}`, "info");
         // Here you can call your payment API
         navigate(`/dashboard/payment/${id}`);
     };
 
+
+    // Handle delete parcel
     const handleDelete = async (parcel) => {
         // Show confirmation first
         const result = await Swal.fire({
@@ -71,6 +78,8 @@ const MyParcels = () => {
     if (isLoading) {
         return <p>Loading parcels...</p>;
     }
+
+
 
     return (
         <div className="overflow-x-auto w-full">

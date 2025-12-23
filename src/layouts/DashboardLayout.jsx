@@ -20,6 +20,7 @@ import instituteLogo from "../assets/banner/banner1.png";
 import useAxios from "../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
 import { useEffect, useState } from "react";
+import useAuth from "../hooks/useAuth";
 
 
 
@@ -27,6 +28,11 @@ const DashboardLayout = () => {
     const location = useLocation();
     const Axios = useAxios();
     const navigate = useNavigate();
+    const { user, logOut } = useAuth();
+
+
+
+
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [userName, setUserName] = useState("");
     const [userLname, setUserLname] = useState("");
@@ -34,11 +40,11 @@ const DashboardLayout = () => {
     const [userBranch, setUserBranch] = useState("");
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
-    const getAuthHeaders = () => {
-        return {
-            "Content-Type": "application/json",
-        };
-    };
+    // const getAuthHeaders = () => {
+    //     return {
+    //         "Content-Type": "application/json",
+    //     };
+    // };
 
     // const fetchUserInfo = async () => {
     //     try {
@@ -70,7 +76,7 @@ const DashboardLayout = () => {
         try {
             const result = await Swal.fire({
                 title: "আপনি কি নিশ্চিত?",
-                text: "অ্যাডমিন প্যানেল থেকে লগআউট করতে চান?",
+                text: "আপনি কি লগআউট করতে চান?",
                 icon: "question",
                 showCancelButton: true,
                 confirmButtonColor: "#d33",
@@ -80,25 +86,24 @@ const DashboardLayout = () => {
             });
 
             if (result.isConfirmed) {
-                const response = await Axios.post("/logout");
-                if (response.data.success) {
-                    Swal.fire({
-                        title: "লগআউট সফল!",
-                        text: "সফলভাবে লগআউট হয়েছে।",
-                        icon: "success",
-                        timer: 1500,
-                        showConfirmButton: false,
-                    });
-                    setTimeout(() => {
-                        setIsAuthenticated(false);
-                        navigate("/");
-                    }, 1500);
-                }
+                await logOut(); // 🔥 Firebase logout
+
+                Swal.fire({
+                    title: "লগআউট সফল!",
+                    text: "সফলভাবে লগআউট হয়েছে।",
+                    icon: "success",
+                    timer: 1500,
+                    showConfirmButton: false,
+                });
+
+                setTimeout(() => {
+                    navigate("/login");
+                }, 1500);
             }
-        } catch {
+        } catch (error) {
             Swal.fire({
                 title: "লগআউট ব্যর্থ",
-                text: "লগআউট করতে সমস্যা হয়েছে।",
+                text: error.message || "লগআউট করতে সমস্যা হয়েছে।",
                 icon: "error",
                 confirmButtonText: "ঠিক আছে",
             });
@@ -224,7 +229,6 @@ const DashboardLayout = () => {
         };
         return colors[color] || colors.blue;
     };
-
     // console.log("User Data in Dashboard:", userData);
 
     return (
@@ -266,9 +270,19 @@ const DashboardLayout = () => {
                                 </p>
                                 <p className="text-xs text-gray-600">{userRole}</p>
                             </div>
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg">
-                                {userName?.charAt(0)}
+                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg overflow-hidden">
+                                {user.photoURL ? (
+                                    <img
+                                        src={`${user.photoURL}`} // full URL
+                                        // src={`http://localhost:5000/uploads/image-1766319030889.jpg`}
+                                        alt={user.displayName}
+                                        className="w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <span>{user.displayName?.charAt(0)}</span>
+                                )}
                             </div>
+
                         </div>
                         <Link
                             to="/"
